@@ -1,0 +1,431 @@
+﻿
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - D-Ticket</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TicketSystem.styles.css" asp-append-version="true" />
+
+    <style>
+        .profile-settings-area {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .profile-link {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 0;
+            text-decoration: none !important;
+            color: inherit !important;
+            cursor: pointer;
+        }
+
+        .profile-link:hover {
+            color: var(--emerald-bright) !important;
+        }
+
+        .settings-button {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        .settings-button:hover {
+            background: var(--surface-hover);
+            color: var(--emerald-bright);
+        }
+
+        .settings-popup {
+            position: absolute;
+            left: 0;
+            bottom: calc(100% + 12px);
+            width: 260px;
+            padding: 16px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            z-index: 2000;
+        }
+
+        .settings-popup[hidden] {
+            display: none !important;
+        }
+
+        .settings-popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .settings-popup-header button {
+            background: transparent;
+            border: 0;
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .settings-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 8px;
+        }
+
+        .theme-option,
+        .settings-section select {
+            flex: 1;
+            padding: 8px;
+            background: var(--surface-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .theme-option {
+            cursor: pointer;
+        }
+
+        .theme-option.selected {
+            border-color: var(--emerald-bright);
+            background: var(--emerald-soft);
+            font-weight: 700;
+        }
+
+        
+
+
+/* WHITE THEME - MAIN CONTENT ONLY */
+.main-content[data-theme="beige"] {
+    --bg: #F8FAFC;
+    --bg-soft: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-light: #F1F5F9;
+    --surface-hover: #E8EEF4;
+    --surface-input: #FFFFFF;
+    --emerald: #20B58A;
+    --emerald-bright: #159B76;
+    --emerald-soft: rgba(32, 181, 138, .12);
+    --text: #1E293B;
+    --text-soft: #475569;
+    --muted: #64748B;
+    --border: rgba(30, 41, 59, .12);
+    --shadow: 0 12px 35px rgba(15, 23, 42, .07);
+    background: #F8FAFC !important;
+    color: #1E293B !important;
+}
+
+.main-content[data-theme="beige"] .page-content {
+    background: #F8FAFC !important;
+    color: #1E293B !important;
+}
+
+.main-content[data-theme="beige"] .topbar {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+}
+
+.main-content[data-theme="beige"] .welcome-banner,
+.main-content[data-theme="beige"] .stat-card,
+.main-content[data-theme="beige"] .tickets-panel,
+.main-content[data-theme="beige"] .tip-panel,
+.main-content[data-theme="beige"] .page-content .card {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    border-color: #E2E8F0 !important;
+}
+
+.main-content[data-theme="beige"] .page-content h1,
+.main-content[data-theme="beige"] .page-content h2,
+.main-content[data-theme="beige"] .page-content h3,
+.main-content[data-theme="beige"] .page-content h4,
+.main-content[data-theme="beige"] .page-content p,
+.main-content[data-theme="beige"] .page-content label {
+    color: #1E293B !important;
+}
+
+.main-content[data-theme="beige"] .page-content .form-control,
+.main-content[data-theme="beige"] .page-content .form-select {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    border-color: #CBD5E1 !important;
+}
+
+
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <a class="brand" asp-page="/Dashboard">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M10 13h28a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10v-5a3 3 0 0 1 3-3Z"
+                              fill="none" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M19 17v4m0 5v4m0 5v1"
+                              stroke="currentColor" stroke-width="2.5"
+                              stroke-linecap="round"/>
+                        <path d="m25 28 4 4 8-10"
+                              fill="none" stroke="currentColor"
+                              stroke-width="2.5" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">D-Ticket<span class="brand-dot">.</span></span>
+            </a>
+
+            <p class="nav-heading" data-i18n="menu">MENU</p>
+
+            <nav class="side-nav">
+
+                <a class="side-link" asp-page="/Dashboard">
+                    <span class="nav-icon">⌂</span>
+                    <span data-i18n="dashboard">Dashboard</span>
+                </a>
+
+                <a class="side-link" asp-page="/Create">
+                    <span class="nav-icon">＋</span>
+                    <span data-i18n="newTicket">Neues Ticket</span>
+                </a>
+
+                <a class="side-link" href="/Index">
+                    <span class="nav-icon">▤</span>
+                    <span data-i18n="allTickets">Alle Tickets</span>
+                </a>
+
+                <a class="side-link" asp-page="/Activities">
+                    <span class="nav-icon">◷</span>
+                    <span data-i18n="activities">Aktivitäten</span>
+                </a>
+
+                <a class="side-link" asp-page="/ServiceRequest">
+                    <span class="nav-icon">📦</span>
+                    <span data-i18n="serviceRequest">Service Request</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom profile-settings-area">
+
+                <a asp-page="/Profile" class="profile-link">
+                    <span class="user-avatar">R</span>
+                    <div class="user-info">
+                        <strong data-i18n="myAccount">Mein Konto</strong>
+                        <small data-i18n="viewProfile">Mein Profil anzeigen</small>
+                    </div>
+                </a>
+
+                <button type="button"
+                        class="settings-button"
+                        id="settingsButton"
+                        aria-label="Einstellungen"
+                        title="Einstellungen">
+                    ⚙
+                </button>
+
+                <div class="settings-popup" id="settingsPopup" hidden>
+
+                    <div class="settings-popup-header">
+                        <strong data-i18n="settings">Einstellungen</strong>
+                        <button type="button" id="closeSettings" aria-label="Schließen">×</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <strong data-i18n="design">Design</strong>
+                        <div class="theme-options">
+                            <button type="button" class="theme-option" data-theme="dark">Dark</button>
+                            <button type="button" class="theme-option" data-theme="beige">White</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <label for="languageSelect" data-i18n="language">Sprache</label>
+                        <select id="languageSelect">
+                            <option value="de">Deutsch</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-section">
+                        <label for="regionSelect" data-i18n="region">Region</label>
+                        <select id="regionSelect">
+                            <option value="DE">Deutschland</option>
+                            <option value="US">United States</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <span class="topbar-label">TICKET MANAGEMENT</span>
+                <div class="welcome-user">
+                    <span>Hallo! 👋</span>
+                    <span class="user-avatar top-avatar">R</span>
+                </div>
+            </header>
+
+            <section class="page-content">
+                @RenderBody()
+            </section>
+
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const settingsButton = document.getElementById("settingsButton");
+            const settingsPopup = document.getElementById("settingsPopup");
+            const closeSettings = document.getElementById("closeSettings");
+            const mainContent = document.querySelector(".main-content");
+
+            const themeButtons = document.querySelectorAll(".theme-option");
+            const languageSelect = document.getElementById("languageSelect");
+            const regionSelect = document.getElementById("regionSelect");
+
+            const translations = {
+                de: {
+                    menu: "MENU",
+                    dashboard: "Dashboard",
+                    newTicket: "Neues Ticket",
+                    allTickets: "Alle Tickets",
+                    activities: "Aktivitäten",
+                    serviceRequest: "Service Request",
+                    myAccount: "Mein Konto",
+                    viewProfile: "Mein Profil anzeigen",
+                    settings: "Einstellungen",
+                    design: "Design",
+                    language: "Sprache",
+                    region: "Region"
+                },
+                en: {
+                    menu: "MENU",
+                    dashboard: "Dashboard",
+                    newTicket: "New Ticket",
+                    allTickets: "All Tickets",
+                    activities: "Activities",
+                    serviceRequest: "Service Request",
+                    myAccount: "My Account",
+                    viewProfile: "View my profile",
+                    settings: "Settings",
+                    design: "Design",
+                    language: "Language",
+                    region: "Region"
+                }
+            };
+
+            function applyLanguage(language) {
+                const selected = translations[language] || translations.de;
+
+                document.querySelectorAll("[data-i18n]").forEach(element => {
+                    const key = element.dataset.i18n;
+                    if (selected[key]) {
+                        element.textContent = selected[key];
+                    }
+                });
+
+                document.documentElement.lang = language;
+                localStorage.setItem("ticketLanguage", language);
+            }
+
+                        function applyTheme(theme) {
+                if (theme === "beige") {
+                    mainContent.dataset.theme = "beige";
+                } else {
+                    mainContent.removeAttribute("data-theme");
+                    theme = "dark";
+                }
+
+                themeButtons.forEach(button => {
+                    button.classList.toggle(
+                        "selected",
+                        button.dataset.theme === theme
+                    );
+                });
+
+                localStorage.setItem("ticketTheme", theme);
+            }
+
+            const savedTheme = localStorage.getItem("ticketTheme") || "dark";
+            const savedLanguage = localStorage.getItem("ticketLanguage") || "de";
+            const savedRegion = localStorage.getItem("ticketRegion") || "DE";
+
+            applyTheme(savedTheme);
+            applyLanguage(savedLanguage);
+
+            languageSelect.value = savedLanguage;
+            regionSelect.value = savedRegion;
+
+            settingsButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+                settingsPopup.hidden = !settingsPopup.hidden;
+            });
+
+            closeSettings.addEventListener("click", function () {
+                settingsPopup.hidden = true;
+            });
+
+            settingsPopup.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+
+            document.addEventListener("click", function () {
+                settingsPopup.hidden = true;
+            });
+
+            themeButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    applyTheme(button.dataset.theme);
+                });
+            });
+
+            languageSelect.addEventListener("change", function () {
+                applyLanguage(languageSelect.value);
+            });
+
+            regionSelect.addEventListener("change", function () {
+                localStorage.setItem("ticketRegion", regionSelect.value);
+            });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

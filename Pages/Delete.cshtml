@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model TicketSystem.Pages.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Ticket";
+}
+
+<div class="container mt-4">
+    <h1>Delete Ticket</h1>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete this ticket?
+        This action cannot be undone.
+    </div>
+
+    <h4>Ticket #@Model.Ticket.Id</h4>
+    <p><strong>Title:</strong> @Model.Ticket.Title</p>
+    <p><strong>Description:</strong> @Model.Ticket.Description</p>
+    <p><strong>Status:</strong> @Model.Ticket.Status</p>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete Ticket
+        </button>
+
+        <a asp-page="/Dashboard">See all tickets</a>
+            Cancel
+        </a>
+    </form>
+</div>

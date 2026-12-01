@@ -1,0 +1,320 @@
+@page
+@model TicketSystem.Pages.CreateModel
+
+<div class="container py-4 app-form-page">
+    <div class="mb-4">
+        <h1 class="fw-bold">Create New Ticket</h1>
+        <p class="text-muted">
+            Beschreiben Sie Ihr Anliegen, damit unser IT-Team Ihnen helfen kann.
+        </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-3">1. Persönliche Informationen</h4>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FullName" class="form-label">
+                            Vollständiger Name *
+                        </label>
+                        <input asp-for="FullName" class="form-control"
+                               placeholder="Vorname und Nachname" />
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EmployeeId" class="form-label">
+                            Mitarbeiter-ID *
+                        </label>
+                        <input asp-for="EmployeeId" class="form-control"
+                               placeholder="z. B. MA12345" />
+                        <span asp-validation-for="EmployeeId"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Department" class="form-label">
+                            Abteilung *
+                        </label>
+                        <select asp-for="Department" class="form-select">
+                            <option value="">Bitte auswählen</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">Personalwesen (HR)</option>
+                            <option value="Finance">Finanzen</option>
+                            <option value="Sales">Vertrieb</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Management">Management</option>
+                            <option value="Other">Sonstige</option>
+                        </select>
+                        <span asp-validation-for="Department"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label">
+                            E-Mail-Adresse *
+                        </label>
+                        <input asp-for="Email" type="email"
+                               class="form-control"
+                               placeholder="name@firma.de" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TICKET DETAILS -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-3">2. Ticket-Informationen</h4>
+
+                <div class="mb-3">
+                    <label asp-for="Ticket.Title" class="form-label">
+                        Titel *
+                    </label>
+                    <input asp-for="Ticket.Title" class="form-control"
+                           placeholder="Kurze Beschreibung des Problems" />
+                    <span asp-validation-for="Ticket.Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Category" class="form-label">
+                            Kategorie *
+                        </label>
+                        <select asp-for="Category" class="form-select">
+                            <option value="">Bitte auswählen</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Netzwerk / WLAN</option>
+                            <option value="Account">Konto / Passwort</option>
+                            <option value="Email">E-Mail</option>
+                            <option value="Other">Sonstiges</option>
+                        </select>
+                        <span asp-validation-for="Category"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="IncidentDate" class="form-label">
+                            Seit wann besteht das Problem?
+                        </label>
+                        <input asp-for="IncidentDate" type="date"
+                               class="form-control" />
+                        <span asp-validation-for="IncidentDate"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label d-block">
+                        Wie dringend ist Ihr Anliegen? *
+                    </label>
+
+                    <div class="form-check mb-2">
+                        <input asp-for="Ticket.Priority"
+                               class="form-check-input"
+                               type="radio" value="Low" id="priorityLow" />
+                        <label class="form-check-label" for="priorityLow">
+                            🟢 Niedrig – allgemeine Anfrage
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input asp-for="Ticket.Priority"
+                               class="form-check-input"
+                               type="radio" value="Medium"
+                               id="priorityMedium" />
+                        <label class="form-check-label" for="priorityMedium">
+                            🔵 Normal – normale Störung
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input asp-for="Ticket.Priority"
+                               class="form-check-input"
+                               type="radio" value="High"
+                               id="priorityHigh" />
+                        <label class="form-check-label" for="priorityHigh">
+                            🟠 Hoch – Arbeit beeinträchtigt
+                        </label>
+                    </div>
+
+                    <span asp-validation-for="Ticket.Priority"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Ticket.Description"
+                           class="form-label">
+                        Problembeschreibung *
+                    </label>
+                    <textarea asp-for="Ticket.Description"
+                              class="form-control" rows="5"
+                              placeholder="Was ist passiert? Welche Fehlermeldung sehen Sie?"></textarea>
+                    <span asp-validation-for="Ticket.Description"
+                          class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- IT ASSETS -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-2">3. Ihre IT-Ausstattung</h4>
+
+                <p class="mb-3">
+                    Welche der folgenden IT-Assets besitzen Sie?
+                </p>
+
+                <div class="row">
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Laptop" id="assetLaptop" />
+                            <label class="form-check-label"
+                                   for="assetLaptop">Laptop</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Desktop-PC" id="assetPC" />
+                            <label class="form-check-label"
+                                   for="assetPC">Desktop-PC</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Monitor" id="assetMonitor" />
+                            <label class="form-check-label"
+                                   for="assetMonitor">Monitor</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Smartphone" id="assetPhone" />
+                            <label class="form-check-label"
+                                   for="assetPhone">Smartphone</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Tablet" id="assetTablet" />
+                            <label class="form-check-label"
+                                   for="assetTablet">Tablet</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Tastatur/Maus" id="assetKeyboard" />
+                            <label class="form-check-label"
+                                   for="assetKeyboard">Tastatur / Maus</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Dockingstation" id="assetDock" />
+                            <label class="form-check-label"
+                                   for="assetDock">Dockingstation</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Headset" id="assetHeadset" />
+                            <label class="form-check-label"
+                                   for="assetHeadset">Headset</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox" name="SelectedAssets"
+                                   value="Drucker" id="assetPrinter" />
+                            <label class="form-check-label"
+                                   for="assetPrinter">Drucker</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <label asp-for="OtherAsset" class="form-label">
+                        Sonstiges
+                    </label>
+                    <input asp-for="OtherAsset" class="form-control"
+                           placeholder="Weitere IT-Geräte (optional)" />
+                </div>
+            </div>
+        </div>
+
+        <!-- FILE UPLOAD -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-2">4. Anhänge</h4>
+
+                <p class="text-muted">
+                    Fügen Sie Screenshots oder relevante Dokumente hinzu.
+                </p>
+
+                <label for="Attachments" class="form-label">
+                    Dateien oder Bilder hochladen
+                </label>
+                <input type="file" id="Attachments" name="Attachments"
+                       class="form-control" multiple
+                       accept=".png,.jpg,.jpeg,.pdf,.txt,.log" />
+
+                <div class="form-text">
+                    Erlaubte Formate: PNG, JPG, PDF, TXT und LOG.
+                    Maximal 5 MB pro Datei. Laden Sie keine Passwörter
+                    oder vertraulichen Daten hoch.
+                </div>
+            </div>
+        </div>
+
+<!-- BUTTONS -->
+<div class="d-flex gap-2 mb-4">
+    <button type="submit" class="btn btn-success px-4">
+        Ticket erstellen
+    </button>
+
+    <a href="/Index" class="btn btn-outline-secondary">
+        Abbrechen
+    </a>
+
+</div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

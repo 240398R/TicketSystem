@@ -1,0 +1,95 @@
+
+@page
+@model TicketSystem.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Registrieren";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>D-Ticket – Registrieren</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #102d24;
+            color: #f4f8f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: min(380px, calc(100% - 48px));
+            padding: 32px;
+            background: #193b30;
+            border-radius: 16px;
+        }
+
+        h1 { margin-top: 0; }
+        label { display: block; margin: 16px 0 6px; }
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #527568;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 13px;
+            border: 0;
+            border-radius: 8px;
+            background: #a7d8b7;
+            color: #102d24;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error { color: #ffb9b9; }
+        a { color: #b8e4c5; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Konto erstellen</h1>
+        <p>Registrieren Sie sich für D-Ticket.</p>
+
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <form method="post">
+            <label asp-for="FirstName">Vorname</label>
+            <input asp-for="FirstName" autocomplete="given-name" />
+            <span asp-validation-for="FirstName" class="error"></span>
+
+            <label asp-for="LastName">Nachname</label>
+            <input asp-for="LastName" autocomplete="family-name" />
+            <span asp-validation-for="LastName" class="error"></span>
+
+            <label asp-for="Email">E-Mail-Adresse</label>
+            <input asp-for="Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="error"></span>
+
+            <label asp-for="Password">Passwort</label>
+            <input asp-for="Password" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="error"></span>
+
+            <label asp-for="ConfirmPassword">Passwort bestätigen</label>
+            <input asp-for="ConfirmPassword"
+                type="password"
+                autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="error"></span>
+
+            <button type="submit">Registrieren</button>
+        </form>
+
+        <p>Bereits registriert? <a href="/Login">Jetzt anmelden</a></p>
+    </main>
+</body>
+</html>

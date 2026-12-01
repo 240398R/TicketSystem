@@ -1,0 +1,101 @@
+
+@page
+@model TicketSystem.Pages.ActivitiesModel
+
+@{
+    ViewData["Title"] = "Aktivitäten";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Aktivitäten</h1>
+            <p class="text-muted">
+                Hier findest du die neuesten Änderungen an allen Tickets.
+            </p>
+        </div>
+
+        <a asp-page="/Dashboard" class="btn btn-outline-secondary">
+            Zurück zum Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Ticket-Aktivitäten</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Activities.Any())
+            {
+                <div class="list-group list-group-flush">
+
+                    @foreach (var activity in Model.Activities)
+                    {
+                        <div class="list-group-item py-3">
+
+                            <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                <div>
+                                    <h6 class="mb-1">
+                                        @activity.ActivityType
+                                    </h6>
+
+                                    <p class="mb-1">
+                                        @activity.Description
+                                    </p>
+
+                                    <small class="text-muted">
+                                        Ticket #@activity.TicketId
+
+                                        @if (activity.Ticket != null)
+                                        {
+                                            <span> - @activity.Ticket.Title</span>
+                                        }
+                                    </small>
+
+                                    <br />
+
+                                    <small class="text-muted">
+                                        Durch: @activity.PerformedBy
+                                    </small>
+                                </div>
+
+                                <div class="text-md-end">
+                                    <small class="text-muted">
+                                        @activity.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                    </small>
+
+                                    <br />
+
+                                    <a asp-page="/Edit"
+                                       asp-route-id="@activity.TicketId"
+                                       class="btn btn-sm btn-outline-primary mt-2">
+                                        Ticket öffnen
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <h5>Noch keine Aktivitäten</h5>
+                    <p class="text-muted">
+                        Sobald Tickets erstellt oder geändert werden,
+                        erscheinen die Aktivitäten hier.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,26 @@
+# Build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Databases and backups
+*.db
+*.db-shm
+*.db-wal
+*-backup.*
+
+# Secrets and local settings
+appsettings.Development.json
+secrets.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+*.save

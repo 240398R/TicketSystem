@@ -1,0 +1,108 @@
+
+@page
+@model DashboardModel
+
+<div class="dashboard-page">
+
+    <!-- Welcome section -->
+    <section class="welcome-banner">
+
+        <div class="welcome-text">
+            <span class="eyebrow">DEIN ÜBERBLICK</span>
+
+            <h1>Hallo! Herzlich willkommen 👋</h1>
+
+            <p>
+                Schön, dass du hier bist! Hier findest du deinen
+                persönlichen Überblick über deine Tickets.
+            </p>
+
+            <div class="welcome-actions">
+                <a asp-page="/Create" class="welcome-button">
+                    + Neues Ticket
+                </a>
+
+                <a asp-page="/ServiceRequest" class="welcome-secondary-button">
+                    Service Request
+                </a>
+            </div>
+        </div>
+
+        <div class="robot-area">
+            <div class="robot-glow"></div>
+            <div class="hi-bubble">Hi! 👋</div>
+
+            <img src="~/images/robot-fixed.gif?v=4"
+                 alt="Freundlicher KI-Roboter"
+                 class="welcome-robot" />
+        </div>
+
+    </section>
+
+
+    <!-- Ticket statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card stat-total">
+            <span>Alle Tickets</span>
+            <strong>@Model.TotalTickets</strong>
+            <small>Tickets insgesamt</small>
+        </div>
+
+        <div class="stat-card stat-open">
+            <span>🕒 Offen</span>
+            <strong>@Model.OpenTickets</strong>
+            <small>Warten auf Bearbeitung</small>
+        </div>
+
+        <div class="stat-card stat-progress">
+            <span>🔄 In Bearbeitung</span>
+            <strong>@Model.InProgressTickets</strong>
+            <small>Aktuell in Arbeit</small>
+        </div>
+
+        <div class="stat-card stat-closed">
+            <span>✓ Geschlossen</span>
+            <strong>@Model.ClosedTickets</strong>
+            <small>Erfolgreich erledigt</small>
+        </div>
+
+    </section>
+
+
+    <!-- Bottom dashboard panels -->
+    <section class="dashboard-bottom">
+
+        <div class="tickets-panel">
+            <div class="panel-icon">🎫</div>
+
+            <h2>Deine Tickets</h2>
+
+            <p>
+                Sieh dir deine Tickets an und verwalte sie ganz einfach.
+            </p>
+
+            <a asp-page="/Index" class="all-tickets-link">
+                Alle Tickets anzeigen →
+            </a>
+
+            <a asp-page="/Activities" class="all-tickets-link">
+                Aktivitäten ansehen →
+            </a>
+        </div>
+
+
+        <div class="tip-panel">
+            <div class="panel-icon">💡</div>
+
+            <h3>Tipp des Tages</h3>
+
+            <p>
+                Beschreibe dein Problem möglichst genau,
+                damit es schneller gelöst werden kann.
+            </p>
+        </div>
+
+    </section>
+
+</div>
